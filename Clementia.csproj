@@ -1,0 +1,43 @@
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <ApplicationIcon>art\Bean.ico</ApplicationIcon>
+    <AssemblyName>Clementia</AssemblyName>
+    <RootNamespace>Clementia</RootNamespace>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <OutputPath>bin\</OutputPath>
+    <DebugType>none</DebugType>
+    <Optimize>true</Optimize>
+  </PropertyGroup>
+  <!-- Let the bundled Windows compiler build without a separate developer pack. -->
+  <PropertyGroup Condition="'$(UseInstalledFramework)' == 'true'">
+    <_TargetFrameworkDirectories>$(MSBuildToolsPath)\;$(MSBuildToolsPath)\WPF\</_TargetFrameworkDirectories>
+    <_FullFrameworkReferenceAssemblyPaths>$(_TargetFrameworkDirectories)</_FullFrameworkReferenceAssemblyPaths>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xaml" />
+    <Reference Include="System.Xml" />
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="lang\zh.tsv">
+      <LogicalName>Clementia.zh.tsv</LogicalName>
+    </EmbeddedResource>
+    <ApplicationDefinition Include="src\App.xaml" />
+    <Page Include="ui\*.xaml;art\*.xaml" />
+    <Compile Include="src\*.cs;ui\*.cs;ai\*.cs" />
+    <EmbeddedResource Include="art\*.png">
+      <LogicalName>Clementia.%(Filename).png</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

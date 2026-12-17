@@ -1,0 +1,163 @@
+<Window x:Class="Clementia.Widget" Title="Clementia" Icon="{DynamicResource DesktopIcon}"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        WindowStyle="None" ResizeMode="NoResize" AllowsTransparency="True"
+        Background="Transparent" ShowInTaskbar="False" ShowActivated="False"
+        UseLayoutRounding="True" Width="80" Height="80">
+  <Grid>
+    <Border x:Name="Spot" Background="#01000000" Cursor="Hand"
+            MouseEnter="Reveal" MouseLeave="Leave" MouseMove="Move" MouseWheel="Zoom"
+            MouseLeftButtonDown="Press" MouseLeftButtonUp="Release" MouseRightButtonUp="Configure">
+      <Grid>
+        <Ellipse x:Name="Ground" VerticalAlignment="Bottom" RenderTransformOrigin="0.5,0.5" IsHitTestVisible="False">
+          <Ellipse.Fill>
+            <RadialGradientBrush>
+              <GradientStop Color="#AC112823" Offset="0"/>
+              <GradientStop Color="#60112823" Offset="0.5"/>
+              <GradientStop Color="#00112823" Offset="1"/>
+            </RadialGradientBrush>
+          </Ellipse.Fill>
+          <Ellipse.RenderTransform><ScaleTransform x:Name="Shade"/></Ellipse.RenderTransform>
+        </Ellipse>
+        <Grid x:Name="Body" RenderTransformOrigin="0.5,0.5" IsHitTestVisible="False">
+          <Grid.RenderTransform>
+            <TransformGroup>
+              <ScaleTransform x:Name="Breath"/>
+              <RotateTransform x:Name="Tilt"/>
+              <TranslateTransform x:Name="Jump"/>
+            </TransformGroup>
+          </Grid.RenderTransform>
+          <Grid x:Name="Portrait">
+            <Image x:Name="Avatar" Source="{DynamicResource DesktopIcon}" Style="{StaticResource Avatar}"/>
+            <Image x:Name="Face" Margin="{Binding ElementName=Avatar, Path=Margin}"
+                   RenderOptions.BitmapScalingMode="HighQuality"/>
+          </Grid>
+          <Viewport3D x:Name="Stage" Margin="4,5,4,3" Visibility="Hidden" ClipToBounds="False">
+            <Viewport3D.Camera>
+              <PerspectiveCamera Position="0,0,7" LookDirection="0,0,-1" FieldOfView="16.2602"/>
+            </Viewport3D.Camera>
+            <ModelVisual3D>
+              <ModelVisual3D.Content>
+                <Model3DGroup>
+                  <AmbientLight Color="#ABB5C3"/>
+                  <DirectionalLight Color="#D6CFC7" Direction="0.25,-0.42,-1"/>
+                  <GeometryModel3D x:Name="Figure">
+                    <GeometryModel3D.Transform>
+                      <Transform3DGroup>
+                        <RotateTransform3D>
+                          <RotateTransform3D.Rotation><AxisAngleRotation3D x:Name="Yaw" Axis="0,1,0"/></RotateTransform3D.Rotation>
+                        </RotateTransform3D>
+                        <RotateTransform3D>
+                          <RotateTransform3D.Rotation><AxisAngleRotation3D x:Name="Pitch" Axis="1,0,0"/></RotateTransform3D.Rotation>
+                        </RotateTransform3D>
+                      </Transform3DGroup>
+                    </GeometryModel3D.Transform>
+                  </GeometryModel3D>
+                </Model3DGroup>
+              </ModelVisual3D.Content>
+            </ModelVisual3D>
+          </Viewport3D>
+        </Grid>
+        <Viewbox x:Name="Accent" IsHitTestVisible="False" Visibility="Hidden">
+          <Viewbox.RenderTransform>
+            <TranslateTransform x:Name="BadgeLift"/>
+          </Viewbox.RenderTransform>
+          <Canvas Width="112" Height="112">
+            <Path x:Name="Huff" Stroke="#DB6256" StrokeThickness="3.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                  Data="M87,10 Q96,10 96,19 M102,19 Q102,10 111,10 M87,26 Q96,26 96,34 M102,34 Q102,26 111,26"/>
+            <Path x:Name="Spark" Fill="#FFDD69" Stroke="#634725" StrokeThickness="1.2"
+                  Data="M99,8 Q100,19 109,20 Q100,21 99,32 Q97,21 89,20 Q97,19 99,8Z"/>
+            <Path x:Name="Heart" Fill="#FF8594" Stroke="#772F48" StrokeThickness="1.5"
+                  Data="M98,29 C90,22 83,16 88,11 Q93,6 98,13 Q103,6 108,11 C113,16 106,22 98,29Z"/>
+            <Path x:Name="Stars" Fill="#FFDF78" Stroke="#83552D" StrokeThickness="1.2"
+                  Data="M12,15 L15,23 24,24 17,30 19,39 12,34 4,39 6,30 0,24 9,23 Z M29,3 L31,9 37,11 31,13 29,19 27,13 21,11 27,9 Z"/>
+            <Path x:Name="Notes" Stroke="#205B4A" Fill="#BDFFE0" StrokeThickness="1" StrokeLineJoin="Round"
+                  Data="M92,13 V29 C78,27 81,41 92,37 Q96,36 96,33 V18 L106,16 V26 C92,24 95,38 106,34 Q110,33 110,30 V10 Z"/>
+            <Path x:Name="Doze" Fill="#E3F4FF" Stroke="#364668" StrokeThickness="1.3" StrokeLineJoin="Round"
+                  Data="M92,6 H109 V10 L99,21 H109 V25 H92 V21 L102,10 H92 Z M80,26 H92 V29 L85,37 H92 V40 H80 V37 L87,29 H80 Z"/>
+          </Canvas>
+        </Viewbox>
+      </Grid>
+    </Border>
+    <Border x:Name="DropHint" CornerRadius="16" BorderThickness="2" BorderBrush="{DynamicResource Accent}"
+            Background="#4DE2F3E8" IsHitTestVisible="False" Visibility="Collapsed"/>
+
+    <Popup x:Name="Speech" Placement="Custom" PlacementTarget="{Binding ElementName=Spot}"
+           AllowsTransparency="True" PopupAnimation="Fade" StaysOpen="True" Focusable="False"
+           IsHitTestVisible="False" Opened="PositionTail">
+      <Grid x:Name="Balloon" IsHitTestVisible="False" Background="Transparent">
+        <Grid Margin="11,9" Effect="{StaticResource Shadow}">
+          <Border Background="{DynamicResource Paper}" BorderBrush="{DynamicResource Line}" BorderThickness="1.2"
+                  CornerRadius="15" Padding="14,10">
+            <TextBlock x:Name="Words" MaxWidth="202" TextWrapping="Wrap" TextAlignment="Center"
+                       FontWeight="SemiBold" FontSize="15" Foreground="{DynamicResource Text}"/>
+          </Border>
+          <Path x:Name="TailRight" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,-9,0"
+                Data="M0,0 L9,7 L0,14" Fill="{DynamicResource Paper}" Stroke="{DynamicResource Line}" StrokeThickness="1.2"/>
+          <Path x:Name="TailLeft" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="-9,0,0,0"
+                Data="M9,0 L0,7 L9,14" Fill="{DynamicResource Paper}" Stroke="{DynamicResource Line}" StrokeThickness="1.2"/>
+        </Grid>
+      </Grid>
+    </Popup>
+    <Popup x:Name="Peek" Placement="Custom" PlacementTarget="{Binding ElementName=Spot}"
+           AllowsTransparency="True" PopupAnimation="Fade" Focusable="False" Closed="Fold">
+      <Border x:Name="Bubble" Padding="14" Background="Transparent" MouseEnter="Stay" MouseLeave="Leave"
+              TextElement.FontSize="15" TextElement.Foreground="{DynamicResource Text}">
+        <Border Width="354" CornerRadius="18" Background="{DynamicResource Paper}" Padding="14,12,14,14"
+                BorderBrush="{DynamicResource Line}" BorderThickness="1" Effect="{StaticResource Shadow}">
+          <DockPanel x:Name="Panel">
+            <DockPanel DockPanel.Dock="Top" Margin="6,0,0,8">
+              <Button DockPanel.Dock="Right" Style="{StaticResource Icon}" Content="&#xE713;"
+                      Click="Configure" ToolTip="{DynamicResource L.Settings}" AutomationProperties.Name="{DynamicResource L.Settings}"/>
+              <TextBlock Text="{DynamicResource L.Today}" Style="{StaticResource Heading}" FontSize="19"/>
+              <Border x:Name="Badge" Background="{DynamicResource Tint}" CornerRadius="12" BorderThickness="0,0,0,2" BorderBrush="{DynamicResource Detail}"
+                      Padding="9,3" Margin="10,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center">
+                <TextBlock x:Name="Count" Foreground="{DynamicResource Accent}" FontSize="12" FontWeight="SemiBold"/>
+              </Border>
+            </DockPanel>
+            <UniformGrid DockPanel.Dock="Bottom" Columns="2" Margin="0,9,0,0">
+              <Button x:Name="Manage" Click="Edit" Style="{StaticResource Soft}" Margin="0,0,4,0" Height="36"/>
+              <Button Content="{DynamicResource L.Planner}" Click="PlanDay" Style="{StaticResource Soft}" Margin="4,0,0,0" Height="36"/>
+            </UniformGrid>
+            <ScrollViewer x:Name="Scroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+            <StackPanel>
+            <TextBlock x:Name="Notice" TextWrapping="Wrap" Margin="6,0,6,9" FontSize="14" Foreground="{DynamicResource Accent}"/>
+            <TextBlock x:Name="Meeting" TextWrapping="Wrap" FontSize="13" MaxHeight="40" Margin="6,0,6,8" Foreground="{DynamicResource Muted}"/>
+            <Border Background="{DynamicResource Tint}" CornerRadius="13" Padding="12,10" Margin="0,0,0,6">
+              <StackPanel>
+                <TextBlock x:Name="Phase" FontSize="13" Foreground="{DynamicResource Accent}" FontWeight="SemiBold"/>
+                <TextBlock x:Name="Subject" Style="{StaticResource Heading}" TextWrapping="Wrap" MaxHeight="44" Margin="0,3"/>
+                <StackPanel x:Name="Timing">
+                  <TextBlock x:Name="Digits" HorizontalAlignment="Center" FontSize="28" FontWeight="SemiBold"/>
+                  <ProgressBar x:Name="Progress" Height="6" Foreground="{DynamicResource Accent}" Background="{DynamicResource Line}"
+                               BorderThickness="0" Maximum="1" Margin="0,5,0,6"/>
+                </StackPanel>
+                <TextBlock x:Name="Prompt" Style="{StaticResource Hint}" Margin="0,0,0,6"/>
+                <DockPanel>
+                  <Button x:Name="Secondary" DockPanel.Dock="Right" Margin="6,0,0,0" Padding="11,0" FontSize="14"
+                          Background="White" Foreground="{DynamicResource Accent}" Click="Alternate" Height="35"/>
+                  <Button x:Name="Primary" Height="35" Click="ActionClick" FontSize="14" Padding="8,0"/>
+                </DockPanel>
+                <Button x:Name="RestButton" Style="{StaticResource Soft}" Height="31" FontSize="13" Click="BreakClick" Margin="0,5,0,0"/>
+              </StackPanel>
+            </Border>
+            <Button x:Name="Earlier" Style="{StaticResource Soft}" FontSize="13" Height="32" Click="PlanDay" Margin="0,2,0,5"/>
+              <ItemsControl x:Name="Preview">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <StackPanel>
+                      <CheckBox Content="{Binding Text}" IsChecked="{Binding Done}" Click="Check"
+                                Style="{StaticResource Row}" Focusable="False"/>
+                      <TextBlock Text="{Binding Details}" Style="{StaticResource Hint}" Margin="37,-5,0,4"/>
+                    </StackPanel>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+            </ScrollViewer>
+          </DockPanel>
+        </Border>
+      </Border>
+    </Popup>
+  </Grid>
+</Window>

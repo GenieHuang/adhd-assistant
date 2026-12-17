@@ -1,0 +1,78 @@
+<Window x:Class="Clementia.Planner" Title="{DynamicResource L.Plan}" Style="{StaticResource Sheet}" Width="544"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        WindowStartupLocation="CenterScreen">
+  <ScrollViewer x:Name="Page" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+    <StackPanel>
+      <DockPanel>
+        <Button DockPanel.Dock="Right" Style="{StaticResource Soft}" Content="{DynamicResource L.AISettings}" Height="34" Click="Configure"/>
+        <TextBlock x:Name="Provider" Style="{StaticResource Heading}" TextTrimming="CharacterEllipsis"/>
+      </DockPanel>
+      <TextBlock x:Name="Context" Style="{StaticResource Hint}" Margin="0,9,0,6"/>
+      <Expander x:Name="Previous" Margin="0,3,0,9">
+        <Expander.Header>
+          <CheckBox x:Name="Carry" IsChecked="True" Click="InvalidatePlan"/>
+        </Expander.Header>
+        <TextBlock x:Name="Earlier" Style="{StaticResource Hint}" Margin="22,6,0,4"/>
+      </Expander>
+      <TextBlock Text="{DynamicResource L.Question}" Style="{StaticResource Heading}" Margin="0,8,0,6"/>
+      <Grid>
+        <TextBox x:Name="Prompt" Style="{StaticResource Field}" TextWrapping="Wrap" AcceptsReturn="True"
+                 VerticalContentAlignment="Top" VerticalScrollBarVisibility="Auto" Height="74" MaxLength="5000"
+                 AutomationProperties.Name="{DynamicResource L.Request}" TextChanged="InvalidatePlan"/>
+        <TextBlock x:Name="Example" Style="{StaticResource Hint}" IsHitTestVisible="False" Margin="12,10"
+                   Text="{DynamicResource L.Example}"/>
+      </Grid>
+      <TextBlock Text="{DynamicResource L.SubmitHint}"
+                 Style="{StaticResource Hint}" Margin="0,8,0,10"/>
+      <Button x:Name="Send" Content="{DynamicResource L.Submit}" Click="Submit"/>
+      <Border x:Name="Latest" Visibility="Collapsed" BorderBrush="{DynamicResource Line}" BorderThickness="1"
+              Background="White" CornerRadius="10" Padding="12,8" Margin="0,12,0,2">
+        <StackPanel>
+          <DockPanel>
+            <Button x:Name="Reuse" DockPanel.Dock="Right" Content="{DynamicResource L.Reuse}" Click="ReusePrompt"
+                    Style="{StaticResource Soft}" Height="26" Padding="12,0" FontSize="13"/>
+            <TextBlock Text="{DynamicResource L.Latest}" FontSize="13" FontWeight="SemiBold"
+                       Foreground="{DynamicResource Accent}" VerticalAlignment="Center"/>
+            <TextBlock x:Name="Submitted" Style="{StaticResource Hint}" Margin="8,0,0,0" VerticalAlignment="Center"/>
+          </DockPanel>
+          <ScrollViewer x:Name="Message" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" MaxHeight="64" Margin="0,4,0,0">
+            <TextBlock x:Name="SentText" TextWrapping="Wrap"/>
+          </ScrollViewer>
+        </StackPanel>
+      </Border>
+      <TextBlock x:Name="Status" Style="{StaticResource Hint}" Margin="0,9,0,3"/>
+      <StackPanel x:Name="Proposal" Visibility="Collapsed">
+        <TextBlock Text="{DynamicResource L.Schedule}" Style="{StaticResource Heading}" Margin="0,10,0,4"/>
+        <TextBlock Text="{DynamicResource L.Estimate}" Style="{StaticResource Hint}" Margin="0,0,0,6"/>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" MaxHeight="215">
+          <ItemsControl x:Name="Rows">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <Border Background="{DynamicResource Tint}" CornerRadius="8" Padding="10,7" Margin="0,2">
+                  <StackPanel>
+                    <TextBlock Text="{Binding Item.Text}" TextWrapping="Wrap" FontWeight="SemiBold"/>
+                    <TextBlock Text="{Binding Item.Details}" Style="{StaticResource Hint}"/>
+                    <Expander Header="{DynamicResource L.Why}" FontSize="13" Foreground="{DynamicResource Accent}" Margin="0,4,0,0">
+                      <Expander.Style>
+                        <Style TargetType="Expander">
+                          <Style.Triggers>
+                            <DataTrigger Binding="{Binding Estimate}" Value="{x:Null}">
+                              <Setter Property="Visibility" Value="Collapsed"/>
+                            </DataTrigger>
+                          </Style.Triggers>
+                        </Style>
+                      </Expander.Style>
+                      <TextBlock Text="{Binding Estimate}" Style="{StaticResource Hint}" Margin="22,4,0,3"/>
+                    </Expander>
+                  </StackPanel>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </ScrollViewer>
+        <Button Content="{DynamicResource L.Accept}" Click="Accept" Margin="0,10,0,0"/>
+      </StackPanel>
+    </StackPanel>
+  </ScrollViewer>
+</Window>

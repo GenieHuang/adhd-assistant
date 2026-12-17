@@ -1,0 +1,282 @@
+Fit	Fit face	适配表情
+Preview	Preview	预览
+Color	Pick color	吸取颜色
+Expression	Expression	表情
+Eye	Eye size	眼睛大小
+Mouth	Mouth size	嘴巴大小
+Restart	Start over	重新开始
+UseFit	Use fit	应用表情
+DesktopIcon	Desktop icon	桌面图标
+Drop	Drop to preview	松开以预览
+DesktopPreview	Desktop preview	桌面预览
+EmptyImage	No visible pixels	图片完全透明
+Browse	Choose or drop an image	选择或拖入图片
+Folder	Open folder	打开文件夹
+Gallery	Your icons	我的图标
+Background	Remove background	移除背景
+Tolerance	Tolerance	容差
+ToleranceHint	Increase to remove more colors similar to the background.	调高容差，移除更多与背景相近的颜色。
+Reset	Reset	重置
+Undo	Undo	撤销
+Erase	Erase	擦除
+Restore	Restore	恢复
+Brush	Brush size	画笔大小
+BrushHint	Brush on the large image. The checkerboard shows transparent areas.	在大图上涂抹，棋盘格表示透明区域。
+Cancel	Cancel	取消
+UseIcon	Use icon	使用图标
+Plan	Plan my day	安排今天
+AISettings	AI settings	AI 设置
+Question	What needs doing?	今天要做些什么？
+Request	Planning request	计划需求
+Example	e.g. Finish yesterday’s tasks, Zoom from 3 to 4 PM.	例如：完成昨天的任务，下午 3 点到 4 点开 Zoom 会议。
+SubmitHint	AI receives your request, tasks and preferences. Omit passwords and links.	AI 会收到你的需求、任务和偏好。请勿填写密码或链接。
+Latest	Latest submission	最近一次提交
+Reuse	Reuse	再次使用
+-	Plan my existing tasks.	安排现有任务。
+Submit	Submit	提交
+Schedule	Proposed schedule	建议日程
+Estimate	Each task shows minutes per session × number of sessions.	每项任务显示单次专注时长（分钟）× 专注次数。
+Why	Why this estimate?	为什么这样估算？
+-	{0} min of focused work	预计需要专注 {0} 分钟
+-	The focus estimate is missing or exceeds 16 sessions. Try a smaller milestone.	未提供有效的专注时长，或所需的专注次数超过 16 次。请尝试缩小今天的任务范围。
+Accept	Accept plan	采用计划
+Settings	Settings	设置
+General	General	通用
+Help	Hover for your list. Click to edit tasks, double-click to celebrate, or right-click for settings.	悬停查看清单，单击编辑任务，双击庆祝，右击打开设置。
+Companions	Companions	桌面伙伴
+Uploads	My icons	我的图标
+PreviewPose	Next pose	下个动作
+-	Forest	森林
+-	Ocean	海洋
+-	Polar	极地
+-	Twilight	暮色
+-	Glacier	冰川
+-	{0} · {1} theme	{0} · {1}主题
+Customize	Customize	自定义
+Size	Icon size	图标大小
+Smaller	Smaller	缩小
+Larger	Larger	放大
+Wheel	Or hold Ctrl and scroll over Clementia.	也可以按住 Ctrl，在 Clementia 上滚动鼠标滚轮。
+Animations	Animations	动画
+Intensity	Motion intensity	动画强度
+Top	Always on top	始终置顶
+Lock	Lock position	锁定位置
+DragHint	Turn off to drag Clementia around your desktop.	关闭后，可以在桌面上拖动 Clementia。
+ResetPosition	Reset position	重置位置
+Exit	Exit Clementia	退出 Clementia
+Focus	Focus	专注
+Rhythm	Focus rhythm	专注节奏
+StartHint	Breaks and focus sessions always wait for your click.	专注和休息都由你手动开始。
+Break	Break (min)	休息（分钟）
+BreakTime	Break minutes	休息时长
+Nudge	Nudge (min)	提醒（分钟）
+Gentle	Gentle reminder	轻声提醒
+PoutTime	Pout (min)	嘟嘴（分钟）
+PoutReminder	Pouting reminder	嘟嘴提醒
+Speech	Brief speech bubbles	短暂显示对话气泡
+SpeechHint	Show short messages beside Clementia for a few seconds.	在 Clementia 旁边显示几秒钟的简短消息。
+Bed	Bedtime reminder	睡觉提醒
+BedTime	Bedtime (24h)	睡觉（24 小时制）
+BedLabel	Bedtime	睡觉时间
+Wake	Wake up (24h)	起床（24 小时制）
+WakeLabel	Wake up time	起床时间
+BedHint	Clementia gets sleepy at bedtime. Start reminders stay quiet until wake-up.	到了睡觉时间，Clementia 也会犯困。起床前不再催你开始任务。
+Peak	Best time for deep work	最适合深度工作的时段
+PeakHint	Preferred focus time	偏好的专注时段
+Preferences	Planning preferences	规划偏好
+PreferencesHint	Sent with each plan. For example, keep mornings light and schedule writing after 9 PM.	每次提交计划时一起发送。例如，上午安排轻松的任务，晚上 9 点后再写作。
+SavePreferences	Save preferences	保存偏好
+AI	AI	AI
+Provider	Planning provider	规划服务
+AIProvider	AI provider	AI 服务商
+Model	Model	模型
+Key	API key	API 密钥
+Privacy	Keys are encrypted for your Windows account.	密钥已为你的 Windows 账户加密，保存在
+KeyHint	Enter keys only in the API key field above.	仅在上方的 API 密钥框中填写密钥。
+SaveKey	Save provider and key	保存服务商和密钥
+Test	Test saved key	测试已保存的密钥
+Remove	Remove key	移除密钥
+Tasks	To-do list	待办清单
+Task	Task	任务
+Meeting	Meeting	会议
+Add	Add	添加
+CancelEdit	Cancel edit	取消编辑
+AddTask	Add a task…	添加任务…
+Start	Start	开始
+MeetingStart	Meeting start	会议开始时间
+End	End	结束
+MeetingEnd	Meeting end	会议结束时间
+Planner	AI planner	AI 规划
+Carry	Bring forward	移到今天
+Empty	Nothing planned yet	今天还没有安排
+EmptyHint	Add a task or meeting above.	在上方添加任务或会议。
+Delete	Delete	删除
+DeleteTask	Delete task	删除任务
+Edit	Edit	编辑
+EditTask	Edit task	编辑任务
+ShowDone	Show completed tasks on hover	悬停时显示已完成的任务
+Today	Today	今天
+Close	Close	关闭
+Language	Language	语言
+-	Default	默认
+-	Expressions	表情预览
+-	PNG, JPG, GIF, BMP or ICO	PNG、JPG、GIF、BMP 或 ICO
+-	Choose an icon	选择图标
+-	Back	返回
+-	Change or drop an image	更换或拖入图片
+-	Save & use	保存并使用
+-	Preview failed. Try Reset.	预览失败，请尝试重置。
+-	Edit fit	调整表情
+-	This icon is no longer available. Choose another image.	此图标已不可用，请选择其他图片。
+-	Images	图片
+-	Please choose an image smaller than 64 megapixels.	请选择小于 6400 万像素的图片。
+-	The image is fully transparent.	图片完全透明。
+-	Clementia could not read your list. The file was left untouched.	Clementia 无法读取你的清单，原文件已保留。
+-	Changes are only in memory. Clementia will retry on the next change.	更改仅保存在内存中，Clementia 会在下次更改时重试。
+-	Cheer	欢呼
+-	Blink	眨眼
+-	Hover	悬停
+-	Work	工作
+-	Happy	开心
+-	Sleep	睡觉
+-	Pout	嘟嘴
+-	Choose a reaction to preview it on your icon.	选择表情，在图标上预览效果。
+-	1 of 3   Click the center of the eye on the left.	第 1 步，共 3 步。点击画面左侧眼睛的中心。
+-	2 of 3   Click the center of the eye on the right.	第 2 步，共 3 步。点击画面右侧眼睛的中心。
+-	3 of 3   Click the center of the mouth.	第 3 步，共 3 步。点击嘴巴的中心。
+-	Click a clear area of the face to match the color.	点击脸部没有五官的区域来匹配肤色。
+-	Adjust the shapes until they cover the eyes and mouth.	调整形状，直到覆盖原来的眼睛和嘴巴。
+-	Flexible	灵活安排
+-	Morning	上午
+-	Afternoon	下午
+-	Evening	傍晚
+-	Night	夜间
+-	Auto	自动
+-	Calm	安静
+-	Normal	自然
+-	Playful	活泼
+-	Use a 1–180 minute break and increasing reminders from 1 to 720 minutes.	休息时长为 1 至 180 分钟。两次提醒需在 1 至 720 分钟之间，第二次应晚于第一次。
+-	Use two different 24-hour times, such as 01:30 and 09:00.	请使用两个不同的 24 小时制时间，例如 01:30 和 09:00。
+-	Preferences saved.	偏好已保存。
+-	Key saved. Leave blank to keep it.	已保存密钥。留空可继续使用。
+-	No key saved for {0}.	尚未保存 {0} 的密钥。
+-	Enter a model name.	请输入模型名称。
+-	{0} selected for planning.	已选择 {0} 进行规划。
+-	Could not save this key securely. Check the key and Windows folder permissions.	无法安全地保存密钥。请检查密钥和 Windows 文件夹权限。
+-	Remove the saved {0} key?	要移除已保存的 {0} 密钥吗？
+-	Saved key removed.	已移除保存的密钥。
+-	Could not remove the key. Check folder permissions.	无法移除密钥。请检查文件夹权限。
+-	Testing the saved key without sending tasks…	正在测试密钥，不会发送任务…
+-	Connected to {0}.	已连接到 {0}。
+-	Connection failed. Check your internet connection.	连接失败，请检查网络。
+-	Turn on animations to choose a mode.	开启动画后即可选择模式。
+-	Playful now. Clementia will settle in a few seconds.	当前为活泼模式。Clementia 几秒后就会安静下来。
+-	Normal now. Click or drag Clementia to see Playful.	当前为自然模式。点击或拖动 Clementia 进入活泼模式。
+-	Calm now. Move near Clementia to see Normal.	当前为安静模式。将鼠标移近 Clementia 进入自然模式。
+-	Still at rest, with small hops and no automatic spins.	平时静止，轻轻跳跃，不自动转圈。
+-	Gentle floating and medium hops.	轻轻漂浮，适度跳跃。
+-	A lively sway, bigger jumps and stronger swings.	活泼地摇摆，跳得更高，晃得更欢。
+-	Completed	已完成
+-	Untimed · Use AI planner to estimate	尚未计时 · 可用 AI 规划估算时长
+-	{0} min × {1}	{0} 分钟 × {1} 次
+-	{0} finished	已完成 {0} 次
+-	Enter both times, for example 14:00 and 14:45.	请输入开始和结束时间，例如 14:00 和 14:45。
+-	End must be after start, within the 4 AM to 4 AM day.	结束时间须晚于开始时间，且在当天凌晨 4 点到次日凌晨 4 点之间。
+-	This overlaps another meeting. Choose a different time.	与其他会议冲突，请选择其他时间。
+-	Pause or finish the overlapping focus session first.	请先暂停或结束冲突的专注时段。
+-	Hmph! I’m ready when you are. Shall we start?	哼，我都准备好啦。我们开始吧？
+-	Ready for a little focus time together?	准备好一起专注一会儿了吗？
+-	Time for bed. Your unfinished work will be here tomorrow.	该睡啦。没做完的事，明天还在这里。
+-	In progress	进行中
+-	Start break  ·  {0} min	开始休息  ·  {0} 分钟
+-	Resume	继续
+-	Pause	暂停
+-	BREAK PAUSED	休息已暂停
+-	EXTRA BREAK TIME	额外休息时间
+-	BREAK	休息
+-	Rest or play	放松一下
+-	Return whenever you’re ready.	准备好了就回来吧。
+-	Your focus session is paused.	专注计时已暂停。
+-	End break	结束休息
+-	UNTIMED	尚未计时
+-	Ready to plan	准备安排任务
+-	Use AI planner to estimate each task’s sessions, or check off tasks anytime.	用 AI 规划估算每项任务的专注时长和次数，也可以直接勾选完成。
+-	FREE TIME	自由时间
+-	All done for today	今天的任务都完成啦
+-	No focus tasks yet	还没有专注任务
+-	Take a break or plan your next task.	休息一下，或安排下一个任务。
+-	Session {0} of {1}	第 {0} 次，共 {1} 次
+-	NEXT UP	接下来
+-	Start focus	开始专注
+-	Free at {0}	{0} 后有空
+-	Snooze 5 min	5 分钟后提醒
+-	PAUSED	已暂停
+-	EXTRA FOCUS	额外专注
+-	FOCUS	专注
+-	Resume after the meeting at {0}.	会议结束后可于 {0} 继续。
+-	Resume when you’re ready.	准备好了就继续吧。
+-	Finish early whenever the task is done.	提前完成也可以直接点击「已完成」。
+-	Did you finish? Keep going or queue one more.	做完了吗？可以继续计时，也可以再加一次。
+-	Not yet · +{0} min	还没 · 再加 {0} 分钟
+-	Keep going or finish this session.	继续专注，或结束本次计时。
+-	Finish session	结束本次
+-	Break over! Feeling refreshed?	休息结束啦！精神好些了吗？
+-	Ready to resume?	准备好继续了吗？
+-	Let’s focus together!	一起专注吧！
+-	I’ll wait five minutes.	好呀，五分钟后见。
+-	Keep going! One more session.	加油！再来一次吧。
+-	Nice work! Take a breather?	干得好！要休息一下吗？
+-	Paused. Take your time.	暂停啦，不着急。
+-	Back to your break!	继续休息吧！
+-	Back to it!	继续加油！
+-	Break time! Enjoy it.	休息时间到，好好放松吧！
+-	Wonderful! All done for today!	太棒啦！今天的任务全部完成！
+-	You did it! Nice work.	做到了！真棒！
+-	Time to wind down. Good night!	该放松准备睡觉啦，晚安！
+-	Break’s up! Need a little longer?	休息时间到啦，还想再歇会儿吗？
+-	Time’s up! Did you finish?	时间到啦，完成了吗？
+-	Session done! Keep going?	这次专注结束啦，要继续吗？
+-	It’s meeting time!	该开会啦！
+-	Hmph! Shall we start?	哼～我们该开始了吧？
+-	Ready to focus together?	准备好一起专注了吗？
+-	Your next task is ready!	下一个任务可以开始啦！
+-	Zzz… just resting my eyes.	呼噜…我只是眯一会儿。
+-	{0} open today   ·   {1} focus	今天还有 {0} 项   ·   专注时段：{1}
+-	Include unfinished work from earlier days ({0})	包含之前未完成的任务（{0}）
+-	Your list or settings changed. Submit again for an updated proposal.	清单或设置已变更，请重新提交以更新计划。
+-	Describe a task or meeting first.	请先描述任务或会议。
+-	Cancel request	取消请求
+-	Planning with {0}…	正在使用 {0} 规划…
+-	Your list changed. Submit again to include the latest changes.	清单已更新，请重新提交以包含最新更改。
+-	Review the proposal before accepting.	请先检查日程，再决定是否采用。
+-	Request canceled or timed out. Your list is unchanged.	请求已取消或超时，清单未更改。
+-	Unable to get a valid plan. Check the connection and model. Your list is unchanged.	无法获取有效计划，请检查网络和模型。清单未更改。
+-	Bring forward ({0})	移到今天（{0}）
+-	Meeting title…	会议名称…
+-	Meeting title	会议名称
+-	Local time, e.g. 14:30 or 2:30 PM. Today ends at 4 AM.	使用本地时间，例如 14:30 或 2:30 PM。凌晨 4 点切换到新的一天。
+-	Save	保存
+-	{0} left	剩余 {0} 项
+-	+  Add a task	+  添加任务
+-	Edit list	编辑清单
+-	{0} unfinished from earlier days · Plan today	之前还有 {0} 项未完成 · 安排今天
+-	Save a {0} key under Settings → AI first.	请先在「设置 → AI」中保存 {0} 密钥。
+-	The saved key is unavailable. Check the Windows account and key permissions.	无法使用已保存的密钥。请检查 Windows 账户和密钥权限。
+-	Access denied. Check this provider’s key and permissions.	访问被拒绝。请检查服务商的密钥和权限。
+-	The provider’s usage limit was reached. Check your quota or try later.	已达到服务商的使用限制。请检查额度或稍后再试。
+-	The provider returned HTTP {0}. Check your model and try again.	服务商返回 HTTP {0}。请检查模型后重试。
+-	The provider returned an unreadable response.	无法读取服务商的回复。
+-	The reply ended before a complete plan was returned. Try a shorter request.	回复提前结束，未能生成完整计划。请缩短请求再试。
+-	No plan was returned. Please try again.	未收到计划，请重试。
+-	The response was not a valid plan. Your list is unchanged.	回复格式不正确，清单未更改。
+-	No usable tasks were returned. Try adding more detail.	没有可用任务，请补充更多细节。
+-	A task was missing details.	某项任务缺少详细信息。
+-	The proposed plan contained an unknown or repeated task. Please resubmit.	计划中有未知或重复的任务，请重新提交。
+-	Check meeting times and session lengths. The plan must fit the current planning day.	请检查会议时间和专注时长，计划应安排在今天的规划时段内。
+-	The proposal missed existing tasks. Your list is unchanged. Please resubmit.	计划遗漏了原有任务，清单未更改。请重新提交。
+-	Two meetings overlap. Clarify their times and submit again.	两场会议时间冲突。请明确会议时间后重新提交。
+-	A meeting conflicts with the current focus session. Pause or finish it before replanning.	会议与当前专注时段冲突。请先暂停或完成此次专注后再规划。
+-	Some work may run past bedtime or the day boundary.	部分任务可能超过睡觉时间或跨越规划日。
+-	Your list or settings changed. Submit again to include those changes.	清单或设置已更改。请重新提交以包含这些变动。
+-	{0} min	{0} 分钟
+-	{0} px	{0} 像素

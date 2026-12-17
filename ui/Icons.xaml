@@ -1,0 +1,158 @@
+<Window x:Class="Clementia.Icons" Title="{DynamicResource L.DesktopIcon}" Style="{StaticResource Sheet}"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Width="582" WindowStartupLocation="CenterOwner" KeyDown="Keys">
+  <Window.Resources>
+    <DrawingBrush x:Key="Checks" TileMode="Tile" Viewport="0,0,20,20" ViewportUnits="Absolute">
+      <DrawingBrush.Drawing>
+        <DrawingGroup>
+          <GeometryDrawing Brush="#F7FAF7" Geometry="M0,0 H20 V20 H0Z"/>
+          <GeometryDrawing Brush="#E5ECE8" Geometry="M0,0 H10 V10 H0Z M10,10 H20 V20 H10Z"/>
+        </DrawingGroup>
+      </DrawingBrush.Drawing>
+    </DrawingBrush>
+  </Window.Resources>
+
+  <StackPanel>
+    <Grid x:Name="PreviewRow" Height="236">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="264"/>
+        <ColumnDefinition Width="20"/>
+        <ColumnDefinition/>
+      </Grid.ColumnDefinitions>
+      <Border x:Name="CanvasFrame" Background="{StaticResource Checks}" BorderBrush="{DynamicResource Line}"
+              CornerRadius="14" BorderThickness="1" Padding="10">
+        <Grid x:Name="Surface" Background="Transparent" ClipToBounds="True"
+              MouseLeftButtonDown="StartStroke" MouseLeftButtonUp="EndStroke"
+              MouseMove="MoveBrush" MouseLeave="HideBrush">
+          <Image x:Name="Artwork" RenderOptions.BitmapScalingMode="HighQuality" Stretch="Uniform"/>
+          <Canvas IsHitTestVisible="False">
+            <Ellipse x:Name="CursorRing" Stroke="{DynamicResource Accent}" Fill="#42FFFFFF" StrokeThickness="1.5"
+                     Width="{Binding ElementName=Diameter, Path=Value}" Height="{Binding ElementName=Diameter, Path=Value}"
+                     Visibility="Collapsed"/>
+          </Canvas>
+        </Grid>
+      </Border>
+      <Border x:Name="DropHint" Visibility="Collapsed" IsHitTestVisible="False" CornerRadius="14"
+              BorderThickness="2" BorderBrush="{DynamicResource Accent}" Background="{DynamicResource Tint}">
+        <TextBlock Text="{DynamicResource L.Drop}" Style="{StaticResource Heading}" HorizontalAlignment="Center"
+                   Foreground="{DynamicResource Accent}"/>
+      </Border>
+      <Grid Grid.Column="2">
+        <StackPanel>
+          <DockPanel>
+            <TextBlock x:Name="SizeLabel" DockPanel.Dock="Right" Style="{StaticResource Hint}"/>
+            <TextBlock Style="{StaticResource Heading}" Text="{DynamicResource L.DesktopPreview}"/>
+          </DockPanel>
+          <Border x:Name="Backdrop" Background="#2A4644" CornerRadius="12" Height="122" Margin="0,10,0,12">
+            <Grid>
+              <Grid x:Name="Actual">
+                <Image x:Name="Preview" Style="{StaticResource Avatar}"/>
+              </Grid>
+              <TextBlock x:Name="Blank" Text="{DynamicResource L.EmptyImage}" Foreground="White" Visibility="Collapsed"
+                         HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Grid>
+          </Border>
+          <Button x:Name="Browse" Content="{DynamicResource L.Browse}" Click="Choose" Style="{StaticResource Soft}"/>
+          <TextBlock x:Name="Caption" Margin="0,7,0,0" Style="{StaticResource Hint}" TextWrapping="NoWrap"
+                     HorizontalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+        </StackPanel>
+      </Grid>
+    </Grid>
+
+    <Grid Margin="0,14,0,16" Height="177">
+      <DockPanel x:Name="Saved">
+        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+          <Button x:Name="SwitchGallery" DockPanel.Dock="Right" Style="{StaticResource Soft}" Height="32" Padding="12,0"
+                  FontSize="13" Content="{DynamicResource L.Uploads}" Click="Switch"/>
+          <Button x:Name="Folder" DockPanel.Dock="Right" Style="{StaticResource Soft}" Height="32" Padding="12,0"
+                  Margin="0,0,6,0"
+                  FontSize="13" Content="{DynamicResource L.Folder}" Click="OpenFolder"/>
+          <TextBlock x:Name="Heading" Text="{DynamicResource L.Companions}" Style="{StaticResource Heading}"/>
+        </DockPanel>
+        <TextBlock x:Name="FolderPath" DockPanel.Dock="Bottom" Style="{StaticResource Hint}" Margin="0,7,0,0"
+                   TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
+        <ListBox x:Name="Gallery" Background="Transparent" BorderThickness="0"
+                 ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Auto"
+                 ScrollViewer.CanContentScroll="False" SelectionChanged="SelectIcon">
+          <ListBox.ItemsPanel>
+            <ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate>
+          </ListBox.ItemsPanel>
+          <ListBox.ItemContainerStyle>
+            <Style TargetType="ListBoxItem">
+              <Setter Property="Cursor" Value="Hand"/>
+              <Setter Property="Template">
+                <Setter.Value>
+                  <ControlTemplate TargetType="ListBoxItem">
+                    <Border x:Name="Tile" Margin="0,0,4,4" Padding="4" Width="91" Height="101"
+                            Background="White" CornerRadius="12" BorderThickness="2" BorderBrush="{DynamicResource Line}">
+                      <ContentPresenter/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                      <Trigger Property="IsMouseOver" Value="True">
+                        <Setter TargetName="Tile" Property="Background" Value="{DynamicResource Tint}"/>
+                      </Trigger>
+                      <Trigger Property="IsSelected" Value="True">
+                        <Setter TargetName="Tile" Property="BorderBrush" Value="{DynamicResource Accent}"/>
+                        <Setter TargetName="Tile" Property="Background" Value="{DynamicResource Tint}"/>
+                      </Trigger>
+                    </ControlTemplate.Triggers>
+                  </ControlTemplate>
+                </Setter.Value>
+              </Setter>
+            </Style>
+          </ListBox.ItemContainerStyle>
+          <ListBox.ItemTemplate>
+            <DataTemplate>
+              <StackPanel ToolTip="{Binding Name}">
+                <Image Source="{Binding Thumbnail}" Height="57" Width="70" RenderOptions.BitmapScalingMode="HighQuality"/>
+                <TextBlock Text="{Binding Name}" TextAlignment="Center" Margin="0,4,0,0" TextTrimming="CharacterEllipsis"
+                           FontSize="12" Foreground="{DynamicResource Text}"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,3,0,0">
+                  <Border Width="24" Height="5" Background="{Binding Theme.Accent}" CornerRadius="3,0,0,3"/>
+                  <Border Width="24" Height="5" Background="{Binding Theme.Tint}"/>
+                  <Border Width="14" Height="5" Background="{Binding Theme.Detail}" CornerRadius="0,3,3,0"/>
+                </StackPanel>
+              </StackPanel>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+      </DockPanel>
+
+      <StackPanel x:Name="Tools" Visibility="Collapsed">
+        <CheckBox x:Name="Remove" Content="{DynamicResource L.Background}" Style="{StaticResource Switch}"
+                  FontWeight="SemiBold" Click="Filter"/>
+        <DockPanel Margin="0,10,0,0">
+          <TextBlock Text="{DynamicResource L.Tolerance}" Width="94" VerticalAlignment="Center"/>
+          <Slider x:Name="Tolerance" Minimum="0" Maximum="160" Value="28" ValueChanged="Filter"
+                  TickFrequency="1" IsSnapToTickEnabled="True"
+                  IsEnabled="{Binding ElementName=Remove, Path=IsChecked}" AutomationProperties.Name="{DynamicResource L.Tolerance}"
+                  ToolTip="{DynamicResource L.ToleranceHint}"/>
+        </DockPanel>
+        <Border Height="1" Background="{DynamicResource Line}" Margin="0,12"/>
+        <DockPanel>
+          <Button DockPanel.Dock="Right" Style="{StaticResource Soft}" Height="32" Padding="12,0"
+                  Content="{DynamicResource L.Reset}" Click="Reset"/>
+          <Button x:Name="Undo" DockPanel.Dock="Right" Style="{StaticResource Soft}" Height="32" Padding="12,0"
+                  Margin="0,0,8,0" Content="{DynamicResource L.Undo}" Click="UndoStroke" IsEnabled="False"/>
+          <RadioButton x:Name="Erase" Content="{DynamicResource L.Erase}" IsChecked="True" VerticalAlignment="Center" Margin="0,0,18,0"/>
+          <RadioButton x:Name="Restore" Content="{DynamicResource L.Restore}" VerticalAlignment="Center"/>
+        </DockPanel>
+        <DockPanel Margin="0,8,0,0">
+          <TextBlock Text="{DynamicResource L.Brush}" Width="94" VerticalAlignment="Center"/>
+          <Slider x:Name="Diameter" Minimum="4" Maximum="64" Value="24" AutomationProperties.Name="{DynamicResource L.Brush}"/>
+        </DockPanel>
+        <TextBlock Style="{StaticResource Hint}" Text="{DynamicResource L.BrushHint}"/>
+      </StackPanel>
+    </Grid>
+
+    <DockPanel>
+      <Button x:Name="Back" DockPanel.Dock="Left" Style="{StaticResource Soft}" Click="GoBack" Content="{DynamicResource L.Cancel}"/>
+      <Button x:Name="AdjustFace" DockPanel.Dock="Left" Style="{StaticResource Soft}" Click="FitFace"
+              Content="{DynamicResource L.Fit}" Margin="8,0,0,0"/>
+      <Button x:Name="Pose" DockPanel.Dock="Left" Style="{StaticResource Soft}" Click="NextPose"
+              Content="{DynamicResource L.PreviewPose}" Margin="8,0,0,0" Visibility="Collapsed"/>
+      <Button x:Name="Apply" HorizontalAlignment="Right" Click="Use" MinWidth="116" Content="{DynamicResource L.UseIcon}"/>
+    </DockPanel>
+  </StackPanel>
+</Window>

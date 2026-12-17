@@ -1,0 +1,156 @@
+<Window x:Class="Clementia.Settings" Title="{DynamicResource L.Settings}" Style="{StaticResource Sheet}"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        WindowStartupLocation="CenterScreen" KeyDown="Keys">
+  <ScrollViewer x:Name="Pages" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+  <TabControl x:Name="Tabs" Background="Transparent" BorderThickness="0" Padding="0">
+    <TabItem Header="{DynamicResource L.General}">
+    <StackPanel TextElement.Foreground="{DynamicResource Text}">
+    <Border Background="{DynamicResource Tint}" Padding="16,12" CornerRadius="12">
+      <TextBlock TextWrapping="Wrap" FontSize="14" LineHeight="21" Text="{DynamicResource L.Help}"/>
+    </Border>
+    <DockPanel Margin="0,14,0,0">
+      <ComboBox x:Name="Languages" DockPanel.Dock="Right" Width="154" Padding="8,5" SelectionChanged="SetLanguage" AutomationProperties.Name="{DynamicResource L.Language}"/>
+      <TextBlock Text="{DynamicResource L.Language}" Style="{StaticResource Heading}"/>
+    </DockPanel>
+    <DockPanel Margin="0,16,0,0">
+      <Image Source="{DynamicResource DesktopIcon}" Width="38" Height="38" Margin="0,0,10,0"
+             RenderOptions.BitmapScalingMode="HighQuality"/>
+      <Button DockPanel.Dock="Right" Style="{StaticResource Soft}" Content="{DynamicResource L.Customize}" Click="Customize"/>
+      <TextBlock Text="{DynamicResource L.DesktopIcon}" Style="{StaticResource Heading}"/>
+    </DockPanel>
+    <DockPanel Margin="0,16,0,4">
+      <TextBlock x:Name="SizeLabel" DockPanel.Dock="Right" Foreground="{DynamicResource Muted}"/>
+      <TextBlock Text="{DynamicResource L.Size}" Style="{StaticResource Heading}"/>
+    </DockPanel>
+    <DockPanel Margin="0,4,0,0">
+      <Button x:Name="Smaller" Style="{StaticResource Soft}" Content="−" FontSize="18" Padding="0"
+              Width="32" Height="32" Click="Nudge" AutomationProperties.Name="{DynamicResource L.Smaller}"/>
+      <Button x:Name="Larger" DockPanel.Dock="Right" Style="{StaticResource Soft}" Content="+" FontSize="18"
+              Padding="0" Width="32" Height="32" Click="Nudge" AutomationProperties.Name="{DynamicResource L.Larger}"/>
+      <Slider x:Name="SizeSlider" SmallChange="1" LargeChange="10" Margin="10,0" VerticalAlignment="Center"
+              TickFrequency="1" IsSnapToTickEnabled="True" IsMoveToPointEnabled="True"
+              AutomationProperties.Name="{DynamicResource L.Size}" ValueChanged="Resize"/>
+    </DockPanel>
+    <TextBlock Text="{DynamicResource L.Wheel}" Style="{StaticResource Hint}" Margin="0,5,0,14"/>
+    <Border Background="{DynamicResource Line}" Height="1"/>
+    <CheckBox x:Name="Animate" Style="{StaticResource Switch}" Margin="0,16,0,0" Click="Update"
+              Content="{DynamicResource L.Animations}" FontWeight="SemiBold"/>
+    <ListBox x:Name="Level" ItemTemplate="{StaticResource LabelChoice}" IsEnabled="{Binding ElementName=Animate, Path=IsChecked}"
+             Margin="0,10,0,0" Padding="3" Background="{DynamicResource Tint}" BorderThickness="0"
+             AutomationProperties.Name="{DynamicResource L.Intensity}" SelectionChanged="SetLevel"
+             ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Disabled">
+      <ListBox.ItemsPanel>
+        <ItemsPanelTemplate><UniformGrid Rows="1"/></ItemsPanelTemplate>
+      </ListBox.ItemsPanel>
+      <ListBox.ItemContainerStyle>
+        <Style TargetType="ListBoxItem">
+          <Setter Property="Cursor" Value="Hand"/>
+          <Setter Property="Foreground" Value="{DynamicResource Muted}"/>
+          <Setter Property="Template">
+            <Setter.Value>
+              <ControlTemplate TargetType="ListBoxItem">
+                <Border Height="32" CornerRadius="8" Background="{TemplateBinding Background}">
+                  <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+              </ControlTemplate>
+            </Setter.Value>
+          </Setter>
+          <Setter Property="Background" Value="Transparent"/>
+          <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter Property="Background" Value="{DynamicResource Hover}"/>
+            </Trigger>
+            <Trigger Property="IsSelected" Value="True">
+              <Setter Property="Background" Value="{DynamicResource Accent}"/>
+              <Setter Property="Foreground" Value="White"/>
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter Property="Opacity" Value="0.45"/>
+            </Trigger>
+          </Style.Triggers>
+        </Style>
+      </ListBox.ItemContainerStyle>
+    </ListBox>
+    <TextBlock x:Name="MotionHint" Style="{StaticResource Hint}" Margin="0,6,0,0"/>
+    <CheckBox x:Name="OnTop" Style="{StaticResource Switch}" Margin="0,18,0,0" Click="Update"
+              Content="{DynamicResource L.Top}" FontWeight="SemiBold"/>
+    <CheckBox x:Name="Locked" Style="{StaticResource Switch}" Margin="0,18,0,0" Click="Update"
+              Content="{DynamicResource L.Lock}" FontWeight="SemiBold"/>
+    <TextBlock Text="{DynamicResource L.DragHint}" Style="{StaticResource Hint}"/>
+    <Border Background="{DynamicResource Line}" Height="1" Margin="0,20"/>
+    <DockPanel>
+      <Button DockPanel.Dock="Left" Style="{StaticResource Soft}" Content="{DynamicResource L.ResetPosition}" Click="Reset"/>
+      <Button HorizontalAlignment="Right" Content="{DynamicResource L.Exit}" Style="{StaticResource Soft}"
+              Background="Transparent" Foreground="#A13D37" Click="Quit"/>
+    </DockPanel>
+    </StackPanel>
+    </TabItem>
+    <TabItem Header="{DynamicResource L.Focus}">
+      <StackPanel TextElement.Foreground="{DynamicResource Text}">
+        <TextBlock Text="{DynamicResource L.Rhythm}" Style="{StaticResource Heading}"/>
+        <TextBlock Text="{DynamicResource L.StartHint}" Style="{StaticResource Hint}" Margin="0,4,0,12"/>
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition/><ColumnDefinition/><ColumnDefinition/>
+          </Grid.ColumnDefinitions>
+          <StackPanel Margin="0,0,8,0">
+            <TextBlock Text="{DynamicResource L.Break}" Style="{StaticResource Hint}"/>
+            <TextBox x:Name="BreakTime" Style="{StaticResource Field}" MaxLength="3" AutomationProperties.Name="{DynamicResource L.BreakTime}"/>
+          </StackPanel>
+          <StackPanel Grid.Column="1" Margin="0,0,8,0">
+            <TextBlock Text="{DynamicResource L.Nudge}" Style="{StaticResource Hint}"/>
+            <TextBox x:Name="GentleTime" Style="{StaticResource Field}" MaxLength="3" AutomationProperties.Name="{DynamicResource L.Gentle}"/>
+          </StackPanel>
+          <StackPanel Grid.Column="2">
+            <TextBlock Text="{DynamicResource L.PoutTime}" Style="{StaticResource Hint}"/>
+            <TextBox x:Name="PoutTime" Style="{StaticResource Field}" MaxLength="3" AutomationProperties.Name="{DynamicResource L.PoutReminder}"/>
+          </StackPanel>
+        </Grid>
+        <CheckBox x:Name="Bubbles" Style="{StaticResource Switch}" Content="{DynamicResource L.Speech}" FontWeight="SemiBold" Margin="0,17,0,0"/>
+        <TextBlock Text="{DynamicResource L.SpeechHint}" Style="{StaticResource Hint}"/>
+        <CheckBox x:Name="Bed" Style="{StaticResource Switch}" Content="{DynamicResource L.Bed}" FontWeight="SemiBold" Margin="0,20,0,5"/>
+        <UniformGrid Columns="2" IsEnabled="{Binding ElementName=Bed, Path=IsChecked}">
+          <StackPanel Margin="0,0,8,0">
+            <TextBlock Text="{DynamicResource L.BedTime}" Style="{StaticResource Hint}"/>
+            <TextBox x:Name="BedTime" Style="{StaticResource Field}" MaxLength="5" AutomationProperties.Name="{DynamicResource L.BedLabel}"/>
+          </StackPanel>
+          <StackPanel>
+            <TextBlock Text="{DynamicResource L.Wake}" Style="{StaticResource Hint}"/>
+            <TextBox x:Name="WakeTime" Style="{StaticResource Field}" MaxLength="5" AutomationProperties.Name="{DynamicResource L.WakeLabel}"/>
+          </StackPanel>
+        </UniformGrid>
+        <TextBlock Text="{DynamicResource L.BedHint}" Style="{StaticResource Hint}"/>
+        <TextBlock Text="{DynamicResource L.Peak}" Style="{StaticResource Heading}" Margin="0,18,0,6"/>
+        <ComboBox x:Name="Peak" Padding="8,6" AutomationProperties.Name="{DynamicResource L.PeakHint}"/>
+        <TextBlock Text="{DynamicResource L.Preferences}" Style="{StaticResource Hint}" Margin="0,12,0,4"/>
+        <TextBox x:Name="Preferences" Style="{StaticResource Field}" Height="75" AcceptsReturn="True" TextWrapping="Wrap"
+                 VerticalScrollBarVisibility="Auto" MaxLength="1200" VerticalContentAlignment="Top" AutomationProperties.Name="{DynamicResource L.Preferences}"/>
+        <TextBlock Text="{DynamicResource L.PreferencesHint}" Style="{StaticResource Hint}"/>
+        <TextBlock x:Name="FocusStatus" Style="{StaticResource Hint}" Margin="0,10,0,4"/>
+        <Button Content="{DynamicResource L.SavePreferences}" Click="SaveFocus"/>
+      </StackPanel>
+    </TabItem>
+    <TabItem x:Name="AI" Header="{DynamicResource L.AI}">
+      <StackPanel TextElement.Foreground="{DynamicResource Text}">
+        <TextBlock Text="{DynamicResource L.Provider}" Style="{StaticResource Heading}"/>
+        <ComboBox x:Name="Provider" Padding="8,6" Margin="0,8,0,12" SelectionChanged="ChooseProvider" AutomationProperties.Name="{DynamicResource L.AIProvider}"/>
+        <TextBlock Text="{DynamicResource L.Model}" Style="{StaticResource Hint}"/>
+        <TextBox x:Name="Model" Style="{StaticResource Field}" MaxLength="100" AutomationProperties.Name="{DynamicResource L.Model}"/>
+        <TextBlock Text="{DynamicResource L.Key}" Style="{StaticResource Hint}" Margin="0,14,0,3"/>
+        <PasswordBox x:Name="Secret" Padding="8,7" MaxLength="2048" BorderBrush="{DynamicResource Line}" AutomationProperties.Name="{DynamicResource L.Key}"/>
+        <TextBlock x:Name="KeyStatus" Style="{StaticResource Hint}"/>
+        <Border Background="{DynamicResource Tint}" CornerRadius="10" Padding="12" Margin="0,14,0,12">
+          <TextBlock TextWrapping="Wrap" FontSize="13" LineHeight="19"><Run Text="{DynamicResource L.Privacy}"/><LineBreak/>%LOCALAPPDATA%\Clementia\Keys<LineBreak/><Run Text="{DynamicResource L.KeyHint}"/></TextBlock>
+        </Border>
+        <Button Content="{DynamicResource L.SaveKey}" Click="SaveAI"/>
+        <UniformGrid Columns="2" Margin="0,8,0,0">
+          <Button x:Name="Test" Content="{DynamicResource L.Test}" Style="{StaticResource Soft}" Margin="0,0,4,0" Click="TestKey"/>
+          <Button x:Name="Forget" Content="{DynamicResource L.Remove}" Style="{StaticResource Soft}" Foreground="#973F36" Margin="4,0,0,0" Click="RemoveKey"/>
+        </UniformGrid>
+        <TextBlock x:Name="AIStatus" Style="{StaticResource Hint}" Margin="0,10,0,0"/>
+      </StackPanel>
+    </TabItem>
+  </TabControl>
+  </ScrollViewer>
+</Window>

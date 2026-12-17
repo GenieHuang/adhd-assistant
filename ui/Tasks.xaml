@@ -1,0 +1,111 @@
+<Window x:Class="Clementia.Tasks" Title="{DynamicResource L.Tasks}" Style="{StaticResource Sheet}"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        WindowStartupLocation="CenterScreen" KeyDown="Keys">
+  <Window.Resources>
+    <Style TargetType="RadioButton">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Foreground" Value="{DynamicResource Muted}"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RadioButton">
+            <Border Background="{TemplateBinding Background}" CornerRadius="8" Height="34">
+              <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
+            </Border>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+      <Style.Triggers>
+        <Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="{DynamicResource Hover}"/></Trigger>
+        <Trigger Property="IsChecked" Value="True">
+          <Setter Property="Background" Value="{DynamicResource Accent}"/>
+          <Setter Property="Foreground" Value="White"/>
+        </Trigger>
+      </Style.Triggers>
+    </Style>
+  </Window.Resources>
+  <StackPanel>
+    <Border Background="{DynamicResource Tint}" Padding="3" CornerRadius="10" Margin="0,0,0,12">
+      <UniformGrid x:Name="Kind" Columns="2">
+        <RadioButton x:Name="TaskTab" Content="{DynamicResource L.Task}" IsChecked="True" Click="Choose"/>
+        <RadioButton x:Name="MeetingTab" Content="{DynamicResource L.Meeting}" Click="Choose"/>
+      </UniformGrid>
+    </Border>
+    <DockPanel>
+      <Button x:Name="Submit" DockPanel.Dock="Right" Content="{DynamicResource L.Add}" Margin="8,0,0,0"
+              MinWidth="74" Click="Commit" IsDefault="True" IsEnabled="False"/>
+      <Button x:Name="Cancel" DockPanel.Dock="Right" Style="{StaticResource Icon}" Content="&#xE711;"
+              ToolTip="{DynamicResource L.CancelEdit}" AutomationProperties.Name="{DynamicResource L.CancelEdit}" Margin="4,0,0,0"
+              Click="CancelEdit" Visibility="Collapsed"/>
+      <Border CornerRadius="10" Background="White" BorderThickness="1.5" Height="40" Padding="10,0">
+        <Border.Style>
+          <Style TargetType="Border">
+            <Setter Property="BorderBrush" Value="{DynamicResource Line}"/>
+            <Style.Triggers>
+              <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                <Setter Property="BorderBrush" Value="{DynamicResource Accent}"/>
+              </Trigger>
+            </Style.Triggers>
+          </Style>
+        </Border.Style>
+        <Grid>
+          <TextBox x:Name="Input" MaxLength="300" Background="Transparent" BorderThickness="0"
+                   Foreground="{DynamicResource Text}" VerticalContentAlignment="Center"
+                   AutomationProperties.Name="{DynamicResource L.Task}" TextChanged="Typing"/>
+          <TextBlock x:Name="Prompt" Text="{DynamicResource L.AddTask}" Foreground="{DynamicResource Muted}"
+                     IsHitTestVisible="False" VerticalAlignment="Center" Margin="3,0,0,0"/>
+        </Grid>
+      </Border>
+    </DockPanel>
+
+    <StackPanel x:Name="Times" Visibility="Collapsed">
+      <UniformGrid Columns="2" Margin="0,8,0,0">
+        <StackPanel Margin="0,0,5,0">
+          <TextBlock Text="{DynamicResource L.Start}" Style="{StaticResource Hint}" Margin="0,0,0,4"/>
+          <TextBox x:Name="Starts" Style="{StaticResource Field}" MaxLength="10" AutomationProperties.Name="{DynamicResource L.MeetingStart}" TextChanged="Typing"/>
+        </StackPanel>
+        <StackPanel Margin="5,0,0,0">
+          <TextBlock Text="{DynamicResource L.End}" Style="{StaticResource Hint}" Margin="0,0,0,4"/>
+          <TextBox x:Name="Ends" Style="{StaticResource Field}" MaxLength="10" AutomationProperties.Name="{DynamicResource L.MeetingEnd}" TextChanged="Typing"/>
+        </StackPanel>
+      </UniformGrid>
+      <TextBlock x:Name="TimeHint" Style="{StaticResource Hint}" Margin="0,6,0,0"/>
+      <TextBlock x:Name="Problem" Style="{StaticResource Hint}" Foreground="#A13D37" Visibility="Collapsed"/>
+    </StackPanel>
+    <DockPanel Margin="0,12,0,2">
+      <Button Content="{DynamicResource L.Planner}" Click="PlanDay" Style="{StaticResource Soft}" Height="34" DockPanel.Dock="Right"/>
+      <Button x:Name="Carry" Content="{DynamicResource L.Carry}" Click="Bring" Style="{StaticResource Soft}" Height="34" HorizontalAlignment="Left"/>
+    </DockPanel>
+    <StackPanel x:Name="Empty" Margin="0,32">
+      <Border Background="{DynamicResource Tint}" Width="52" Height="52" CornerRadius="26">
+        <TextBlock FontFamily="Segoe MDL2 Assets" Foreground="{DynamicResource Accent}" FontSize="23"
+                   Text="&#xE9D5;" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+      </Border>
+      <TextBlock Text="{DynamicResource L.Empty}" Style="{StaticResource Heading}" HorizontalAlignment="Center" Margin="0,10,0,0"/>
+      <TextBlock Text="{DynamicResource L.EmptyHint}" Style="{StaticResource Hint}" HorizontalAlignment="Center"/>
+    </StackPanel>
+    <ScrollViewer x:Name="Scroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                  MinHeight="156" MaxHeight="306" Margin="-6,14,-5,12" Focusable="False">
+      <ItemsControl x:Name="List">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate>
+            <DockPanel Margin="0,2">
+              <Button DockPanel.Dock="Right" Style="{StaticResource Icon}" Content="&#xE74D;"
+                      ToolTip="{DynamicResource L.Delete}" AutomationProperties.Name="{DynamicResource L.DeleteTask}" FontSize="14" Click="Remove"/>
+              <Button DockPanel.Dock="Right" Style="{StaticResource Icon}" Content="&#xE70F;"
+                      ToolTip="{DynamicResource L.Edit}" AutomationProperties.Name="{DynamicResource L.EditTask}" FontSize="14" Click="Edit"/>
+              <StackPanel>
+                <CheckBox Style="{StaticResource Row}" Content="{Binding Text}" IsChecked="{Binding Done}" Click="Update"/>
+                <TextBlock Text="{Binding Details}" Style="{StaticResource Hint}" Margin="37,-5,0,4"/>
+              </StackPanel>
+            </DockPanel>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </ScrollViewer>
+    <Border Background="{DynamicResource Line}" Height="1" Margin="0,0,0,17"/>
+    <CheckBox x:Name="ShowDone" Style="{StaticResource Switch}" Content="{DynamicResource L.ShowDone}"
+              FontSize="14" Click="Update"/>
+  </StackPanel>
+</Window>
