@@ -1,5 +1,6 @@
 using System;
 using System.Globalization;
+using System.IO;
 using System.Threading;
 using System.Windows;
 using System.Windows.Input;
@@ -15,6 +16,7 @@ namespace Clementia
         {
             InitializeComponent();
             this.state = state;
+            KeyPath.Text = Path.Combine("%LOCALAPPDATA%", new FileInfo(State.FilePath).Directory.Name, "Keys");
             Languages.ItemsSource = new[] { "English", "简体中文" };
             Languages.SelectedIndex = state.Language == "zh-CN" ? 1 : 0;
             Pages.MaxHeight = Math.Max(270, SystemParameters.WorkArea.Height - 155);

@@ -280,6 +280,20 @@ class Day
             new XmlSerializer(typeof(State));
             var now = new DateTime(2026, 1, 2, 9, 0, 0, DateTimeKind.Local);
             Directory.CreateDirectory(temp);
+            string current = Path.Combine(temp, "Clementia", "list.xml");
+            string previous = Path.Combine(temp, "Sprig", "list.xml");
+            Check(State.Profile(temp) == current, "fresh installation uses Clementia");
+            Directory.CreateDirectory(Path.GetDirectoryName(previous));
+            File.WriteAllText(previous, "<State/>");
+            Check(State.Profile(temp) == previous, "preserve existing profile");
+            Directory.CreateDirectory(Path.GetDirectoryName(current));
+            File.WriteAllText(current, "<State/>");
+            Check(State.Profile(temp) == current, "prefer existing Clementia profile");
+            foreach (string data in new[] { current, previous })
+            {
+                File.Delete(data);
+                Directory.Delete(Path.GetDirectoryName(data));
+            }
             Check(State.Load().Companion == "Zelda", "default mascot");
             File.WriteAllText(path, "<State><Companion>Lan</Companion></State>");
             Check(State.Load().Companion == "DeepSeek", "restore whale mascot");

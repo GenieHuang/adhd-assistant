@@ -8,8 +8,15 @@ namespace Clementia
 {
     public sealed partial class State
     {
-        public static readonly string FilePath = Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Clementia", "list.xml");
+        public static readonly string FilePath = Profile(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData));
+
+        // Reuse existing profiles in place, including the original key permissions.
+        internal static string Profile(string root)
+        {
+            string current = Path.Combine(root, "Clementia", "list.xml");
+            string previous = Path.Combine(root, "Sprig", "list.xml");
+            return !File.Exists(current) && File.Exists(previous) ? previous : current;
+        }
 
         public List<Todo> Tasks = new List<Todo>();
         public List<Todo> History = new List<Todo>();

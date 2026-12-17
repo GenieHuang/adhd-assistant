@@ -22,7 +22,9 @@ On Windows with .NET Framework 4.8 or later, download and extract the repository
 
 ## Privacy
 
-Tasks, preferences, and uploaded icons stay under `%LOCALAPPDATA%\Clementia`. The planner is optional. Add a provider key in **Settings → AI** to enable it. Windows encrypts each key for your account and the app saves it in the `Keys` subfolder. When you submit a plan, the selected provider receives your request, relevant tasks, and planning preferences.
+Tasks, preferences, and uploaded icons stay under `%LOCALAPPDATA%\Clementia`. Upgrades reuse an existing `%LOCALAPPDATA%\Sprig` profile in place.
+
+The planner is optional. Add a provider key in **Settings → AI** to enable it. Windows encrypts each key for your account and the app saves it in the `Keys` subfolder. When you submit a plan, the selected provider receives your request, relevant tasks, and planning preferences.
 
 ## Tests
 

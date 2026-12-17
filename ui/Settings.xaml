@@ -141,7 +141,7 @@
         <PasswordBox x:Name="Secret" Padding="8,7" MaxLength="2048" BorderBrush="{DynamicResource Line}" AutomationProperties.Name="{DynamicResource L.Key}"/>
         <TextBlock x:Name="KeyStatus" Style="{StaticResource Hint}"/>
         <Border Background="{DynamicResource Tint}" CornerRadius="10" Padding="12" Margin="0,14,0,12">
-          <TextBlock TextWrapping="Wrap" FontSize="13" LineHeight="19"><Run Text="{DynamicResource L.Privacy}"/><LineBreak/>%LOCALAPPDATA%\Clementia\Keys<LineBreak/><Run Text="{DynamicResource L.KeyHint}"/></TextBlock>
+          <TextBlock TextWrapping="Wrap" FontSize="13" LineHeight="19"><Run Text="{DynamicResource L.Privacy}"/><LineBreak/><Run x:Name="KeyPath"/><LineBreak/><Run Text="{DynamicResource L.KeyHint}"/></TextBlock>
         </Border>
         <Button Content="{DynamicResource L.SaveKey}" Click="SaveAI"/>
         <UniformGrid Columns="2" Margin="0,8,0,0">
